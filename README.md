@@ -2,9 +2,9 @@
 
 Research code and selected, validated intermediate data accompanying the manuscript **“Bayesian Uncertainty in Genomic MIC Prediction.”** This work extends unchanged Model C point predictions of antibiotic minimum inhibitory concentration (MIC) to posterior predictive MIC distributions and antibiotic-specific resistance-threshold exceedance probabilities.
 
-The evaluation comprises **9,058 *Escherichia coli* BioSamples**, **26 antibiotics**, **50,460 independently held-out pathogen–antibiotic MIC observations**, and **five pathogen-disjoint outer folds**. The models are **BMC-N** (normal error), **BMC-T** (Student's t error, degrees of freedom 4), and **BMC-AT** (asymmetric t error, degrees of freedom 4). The probability analyses cover **18 antibiotic-specific threshold scenarios** and **27,315 held-out observations**.
+The evaluation comprises **9,058 *Escherichia coli* BioSamples**, **26 antibiotics**, **50,460 held-out pathogen–antibiotic MIC observations**, and **five pathogen-disjoint outer folds**. The models are **BMC-N** (normal error), **BMC-T** (Student's t error, degrees of freedom 4), and **BMC-AT** (asymmetric t error, degrees of freedom 4). The probability analyses cover **18 antibiotic-specific threshold scenarios** and **27,315 held-out observations**.
 
-This package contains **14 source notebooks**, **11 reviewed data files**, an independently tested standalone Figure 4 notebook, and a validation utility. The source notebooks recovered from the author's ChatGPT Library preserve the source-cell content; they are reconstructed from valid text exports rather than raw byte-for-byte notebook downloads. Computed notebook outputs are not embedded in the original notebooks.
+This package contains **14 source notebooks**, **11 reviewed data files**, an independently tested standalone Figure 4 notebook, and a validation utility. The released notebooks preserve the original scientific source code without embedded execution outputs.
 
 ## Repository contents
 
@@ -80,7 +80,7 @@ Each notebook is intended to be executed top to bottom; the numbered cells shoul
 
 ## Reproduction expectations
 
-The two NB40 data files contain **201,840 cross-fitted calibration records across overlapping outer-training sets** and **50,460 unique independently held-out MIC observations**, respectively. The 201,840 records are not independent observations. The 50,460 held-out observations each appear in one outer fold.
+The two NB40 data files contain **201,840 cross-fitted calibration records across overlapping outer-training sets** and **50,460 unique held-out MIC observations**, respectively. The 201,840 records are not independent observations. The 50,460 held-out observations each appear in one outer fold.
 
 BMC-N/T/AT 95% predictive interval coverage is approximately nominal overall, but differs by antibiotic and subgroup. Antibiotic-specific BMC-N threshold-exceedance probabilities were recalibrated using **training-only** data with an intercept on the log-odds scale and a **normal penalty of standard deviation 2 (variance 4)**. Posterior predictive probabilities in NB54 come from the Bayesian mixture CDF, not approximated 95% interval endpoints.
 
@@ -101,11 +101,11 @@ If referring to the underlying unchanged Model C predictor, cite the preceding p
 
 Mikawa, Y. G. (2026). *A sequence-informed hybrid framework for predicting antibiotic minimum inhibitory concentrations in previously unseen Escherichia coli pathogens*. **Journal of Microbiological Methods**, 251, 107767. DOI: 10.1016/j.mimet.2026.107767.
 
-Earlier code: <https://github.com/GMikawa/ModelC_MIC_Prediction>. The preceding repository is separate and should not be changed to use this release.
+Earlier code: <https://github.com/GMikawa/ModelC_MIC_Prediction>.
 
 **Original MIC data source:** the NCBI Pathogen Detection Antibiotic Susceptibility Test (AST) Browser, as identified in the Model C publication cited above. The BioSample identifiers link the preserved MIC records to their public scientific source. NCBI makes AST records downloadable and places no restrictions of its own on use or redistribution of its molecular database data, while noting that original submitters may assert separate rights. See `docs/DATA_AND_LICENSE.md` for source links, attribution guidance and remaining qualification. No third-party rights are asserted or relicensed by this repository.
 
 
-### Figure 4 privacy note
+### Figure 4 reproducibility
 
 `Figure04_BMCN_Probability_Calibration_v0.5.ipynb` embeds only 60 aggregated plotting-bin rows: no BioSample accessions, individual MIC values, or record-level predictions are embedded in that notebook. The 27,315-record NB55 output remains available as a separate reviewed dataset for full numerical reproduction. The notebook regenerates Figure 4 from its published bin summary.

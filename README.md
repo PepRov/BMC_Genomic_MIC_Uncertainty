@@ -105,6 +105,7 @@ Earlier code: <https://github.com/GMikawa/ModelC_MIC_Prediction>.
 
 **Original MIC data source:** the NCBI Pathogen Detection Antibiotic Susceptibility Test (AST) Browser, as identified in the Model C publication cited above. The BioSample identifiers link the preserved MIC records to their public scientific source. NCBI makes AST records downloadable and places no restrictions of its own on use or redistribution of its molecular database data, while noting that original submitters may assert separate rights. See `docs/DATA_AND_LICENSE.md` for source links, attribution guidance and remaining qualification. No third-party rights are asserted or relicensed by this repository.
 
+We acknowledge the original data contributors who submitted antimicrobial susceptibility testing records to NCBI and the NCBI Pathogen Detection programme for providing public access to these data.
 
 ### Figure 4 reproducibility
 
